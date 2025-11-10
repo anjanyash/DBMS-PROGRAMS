@@ -1,11 +1,8 @@
--- AIM 3.4: Creating and Querying Views and Materialized Views
-CREATE VIEW myview AS SELECT rollno, name FROM st1;
-SELECT * FROM tab;
-INSERT INTO myview VALUES(506, 'prathisha');
-SELECT * FROM myview;
-DELETE FROM myview WHERE rollno=506;
-CREATE OR REPLACE VIEW myview AS SELECT * FROM st1;
-CREATE OR REPLACE FORCE VIEW abc AS SELECT * FROM dummy_table;
-CREATE VIEW myview1 AS SELECT * FROM st1 WITH READ ONLY;
-CREATE VIEW myview2 AS SELECT * FROM st1 WHERE marks<101 WITH CHECK OPTION;
-DROP VIEW myview1;
+-- AIM 3.1: Perform Join Operations
+SELECT * FROM tb1 INNER JOIN tb2 ON tb1.rno=tb2.rno;
+SELECT * FROM tb1 LEFT OUTER JOIN tb2 ON tb1.rno=tb2.rno;
+SELECT * FROM tb1 RIGHT OUTER JOIN tb2 ON tb1.rno=tb2.rno;
+SELECT * FROM tb1 NATURAL JOIN tb2;
+SELECT * FROM tb1 CROSS JOIN tb2;
+SELECT t1.rno, t2.name FROM tb1 t1, tb1 t2 WHERE t1.rno=t2.rno;
+SELECT * FROM tb1, tb2 WHERE tb1.rno=tb2.rno;
